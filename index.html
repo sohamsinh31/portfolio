@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sohamsinh Borasia — Portfolio</title>
+  <meta name="description" content="Portfolio of Sohamsinh Borasia — Full‑stack developer skilled in .NET, JavaScript, Python, React/Next.js, PostgreSQL, Redis, RabbitMQ, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b1020;           /* deep blue-black */
+      --panel: #11172d;        /* card background */
+      --muted: #9aa4bf;        /* secondary text */
+      --text: #e7eaf6;         /* primary text */
+      --brand: #7c9cff;        /* accent */
+      --brand-2: #6ee7ff;      /* accent 2 */
+      --ok:#3ee38f;            /* success */
+      --warn:#ffd166;          /* warning */
+      --ring: 0 0 0 2px #7c9cff55, 0 12px 30px -12px #7c9cff55;
+      --radius: 18px;
+      --shadow: 0 10px 30px -15px rgba(0,0,0,.55), 0 8px 18px -12px rgba(124,156,255,.25);
+      --grid-gap: clamp(16px, 2vw, 28px);
+    }
+
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#f7f9ff; --panel:#ffffff; --text:#0a0e1a; --muted:#5c637a; --brand:#2d50ff; --brand-2:#0ea5e9;
+        --shadow: 0 10px 30px -15px rgba(0,0,0,.25), 0 8px 18px -12px rgba(45,80,255,.18);
+      }
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0; padding:0; background:radial-gradient(1200px 800px at 20% -10%, #1b2346 0%, transparent 55%),
+                                      radial-gradient(900px 600px at 110% 10%, #0d3a5d 0%, transparent 55%), var(--bg); color:var(--text);
+               font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";}
+
+    a{color:var(--brand); text-decoration:none}
+    a:hover{ text-decoration:underline; }
+
+    .container{ width:min(1100px, 92vw); margin:0 auto; }
+
+    /* Header / Nav */
+    header{ position:sticky; top:0; backdrop-filter:saturate(120%) blur(10px); background:linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,0)); z-index:10; }
+    .nav{ display:flex; align-items:center; justify-content:space-between; padding:14px 0; }
+    .brand{ display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.2px; }
+    .brand .logo{ width:36px; height:36px; border-radius:12px; display:grid; place-items:center; background:linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: var(--ring); color:#001; font-weight:900; }
+    nav ul{ list-style:none; display:flex; gap:22px; padding:0; margin:0; }
+    nav a{ color:var(--text); opacity:.9; font-weight:600; }
+    nav a:hover{ opacity:1; text-decoration:none; }
+
+    /* Hero */
+    .hero{ padding:72px 0 36px; display:grid; grid-template-columns: 1.2fr .8fr; gap: var(--grid-gap); align-items:center; }
+    .hero-card{ background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0)); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:28px; box-shadow:var(--shadow); }
+    .kicker{ display:inline-flex; align-items:center; gap:10px; background:rgba(124,156,255,.12); color:#dfe6ff; border:1px solid rgba(124,156,255,.35); padding:6px 10px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:.4px; text-transform:uppercase; }
+    .kicker .dot{ width:8px;height:8px;border-radius:999px;background:var(--ok); box-shadow:0 0 0 6px rgba(62,227,143,.15) }
+    h1{ font-size: clamp(28px, 4.2vw, 50px); line-height:1.05; margin:14px 0 10px; }
+    .subtitle{ color:var(--muted); font-size: clamp(14px, 1.4vw, 18px); }
+
+    .cta{ margin-top:22px; display:flex; gap:12px; flex-wrap:wrap; }
+    .btn{ display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border-radius:14px; font-weight:700; border:1px solid rgba(255,255,255,.14); background: #0f1530; box-shadow: var(--shadow); }
+    .btn.primary{ background: linear-gradient(135deg, var(--brand), var(--brand-2)); color:#081224; border:0; }
+    .btn:hover{ transform: translateY(-1px); box-shadow:0 16px 36px -18px rgba(0,0,0,.6); text-decoration:none }
+
+    .hero-bio{ display:grid; gap:12px; }
+    .hero-stats{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:12px; margin-top:18px }
+    .stat{ background:var(--panel); border-radius:14px; padding:14px; border:1px solid rgba(255,255,255,.08) }
+    .stat b{ font-size:22px; }
+    .stat small{ color:var(--muted) }
+
+    /* Sections */
+    section{ padding:34px 0 0 }
+    .section-title{ display:flex; align-items:center; justify-content:space-between; margin-bottom:14px }
+    .section-title h2{ margin:0; font-size: clamp(20px, 2.4vw, 28px) }
+    .pill{ font-size:12px; color:var(--muted) }
+
+    /* Grids */
+    .grid{ display:grid; gap: var(--grid-gap); }
+    .grid.cards{ grid-template-columns: repeat(12, 1fr); }
+    .card{ grid-column: span 12; background: var(--panel); border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+
+    /* Specific layouts */
+    .skills-list{ display:flex; flex-wrap:wrap; gap:8px; }
+    .chip{ padding:8px 10px; border-radius:999px; background:rgba(124,156,255,.12); border:1px solid rgba(124,156,255,.3); font-size:13px; font-weight:600 }
+
+    .timeline{ position:relative; }
+    .timeline::before{ content:""; position:absolute; left:10px; top:0; bottom:0; width:2px; background: linear-gradient(180deg, rgba(124,156,255,.3), transparent); }
+    .entry{ position:relative; padding-left:36px; margin:18px 0; }
+    .entry::marker{ content:none }
+    .bullet{ position:absolute; left:3px; top:6px; width:14px; height:14px; border-radius:999px; background:linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: var(--ring); border:2px solid #0a0f24; }
+    .entry-title{ display:flex; align-items:center; justify-content:space-between; gap:12px }
+    .entry-title b{ font-size:16px }
+    .entry small{ color:var(--muted) }
+
+    .project-tech{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px }
+
+    footer{ padding:40px 0 60px; color:var(--muted); text-align:center }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero{ grid-template-columns: 1fr; padding-top: 48px; }
+      nav ul{ display:none }
+    }
+
+    /* Subtle animations */
+    @keyframes floatIn{ from{ opacity:0; transform: translateY(8px) } to{ opacity:1; transform:none } }
+    .hero-card, .card, .stat, .chip, .btn{ animation: floatIn .6s ease both; }
+
+    /* Print */
+    @media print{
+      header, .btn, nav{ display:none !important }
+      body{ background:#fff; color:#000 }
+      .card, .hero-card{ box-shadow:none; border:1px solid #ddd }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">SB</div>
+        <span>Sohamsinh Borasia</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#achievements">Achievements</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero" id="about">
+      <div class="hero-card">
+        <span class="kicker"><span class="dot"></span> Available for full‑stack roles</span>
+        <h1>Hi, I’m <span style="background:linear-gradient(90deg,var(--brand),var(--brand-2)); -webkit-background-clip:text; background-clip:text; color:transparent">Sohamsinh</span> — I build reliable, fun-to-use web apps.</h1>
+        <p class="subtitle">Self‑motivated developer who enjoys turning tricky ideas into clean, scalable products. I blend <b>.NET</b>, <b>JavaScript</b>, and <b>Python</b> with queues, caches, and search to ship resilient features that feel lightning fast.</p>
+        <div class="cta">
+          <a class="btn primary" href="mailto:sohamb2019@gmail.com">✉️ Email Me</a>
+          <a class="btn" href="https://www.linkedin.com/in/sohamsinh-borasia" target="_blank" rel="noopener">🔗 LinkedIn</a>
+          <a class="btn" href="https://github.com/sohamsinh31" target="_blank" rel="noopener">🌐 GitHub</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>2+</b><br><small>Internships</small></div>
+          <div class="stat"><b>6+</b><br><small>Core Stacks</small></div>
+          <div class="stat"><b>3</b><br><small>Major Projects</small></div>
+        </div>
+      </div>
+      <div class="hero-bio">
+        <div class="card">
+          <h3 style="margin:0 0 6px">Quick Bio</h3>
+          <p style="margin:0">Based in <b>Ankleshwar, Gujarat</b>. Currently a Software Development Intern at <b>Casepoint Pvt. Ltd.</b> (Jan 2025 – Present). I enjoy performance tuning, thoughtful UI, and a good well‑placed queue. Favorite tools lately: <b>Redis</b>, <b>RabbitMQ</b>, and <b>Elasticsearch</b>.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 6px">A tiny flex</h3>
+          <p style="margin:0">Ranked <b>3851</b> in <b>TCS CodeVita 2024</b>. Also led multiple hackathon teams, including <b>ETH Mumbai 2024</b>. Winning move: ship fast, then refine relentlessly.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="section-title">
+        <h2>Skills</h2>
+        <span class="pill">Tools I reach for</span>
+      </div>
+      <div class="grid cards">
+        <div class="card" style="grid-column: span 12;">
+          <h3>Technical</h3>
+          <div class="skills-list" aria-label="Technical Skills">
+            <span class="chip">JavaScript</span>
+            <span class="chip">Python</span>
+            <span class="chip">Java / Android</span>
+            <span class="chip">PHP</span>
+            <span class="chip">C</span>
+            <span class="chip">C++</span>
+            <span class="chip">C#</span>
+            <span class="chip">React</span>
+            <span class="chip">Next.js</span>
+            <span class="chip">Bootstrap</span>
+            <span class="chip">CSS</span>
+            <span class="chip">Kendo UI</span>
+            <span class="chip">Express.js</span>
+            <span class="chip">ASP.NET / .NET MVC/API</span>
+            <span class="chip">MySQL</span>
+            <span class="chip">PostgreSQL</span>
+            <span class="chip">Firebase</span>
+            <span class="chip">Django</span>
+            <span class="chip">Android</span>
+            <span class="chip">Redis</span>
+            <span class="chip">RabbitMQ</span>
+            <span class="chip">JWT</span>
+            <span class="chip">Linux</span>
+            <span class="chip">Java Spring Boot/Web</span>
+            <span class="chip">Elasticsearch</span>
+          </div>
+          <h3 style="margin-top:20px">Soft</h3>
+          <div class="skills-list" aria-label="Soft Skills">
+            <span class="chip">Communication</span>
+            <span class="chip">Leadership</span>
+            <span class="chip">Problem‑Solving</span>
+            <span class="chip">Agile / Scrum</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <div class="section-title">
+        <h2>Experience</h2>
+        <span class="pill">Where I learned by shipping</span>
+      </div>
+      <div class="card timeline">
+        <div class="entry">
+          <span class="bullet" aria-hidden="true"></span>
+          <div class="entry-title">
+            <b>Software Development Intern — Casepoint Pvt. Ltd., Surat</b>
+            <small>Jan 2025 – Present</small>
+          </div>
+          <ul>
+            <li>Built responsive UI with <b>HTML</b>, <b>CSS</b>, <b>JavaScript</b>, and <b>jQuery</b>.</li>
+            <li>Developed APIs/services using <b>.NET MVC</b> and <b>ASP.NET Web API</b>.</li>
+            <li>Integrated <b>Kendo UI</b>, <b>Redis</b>, and <b>RabbitMQ</b> for rich components, caching, and messaging.</li>
+            <li>Used <b>Python</b> for AI features; optimized data with <b>PostgreSQL</b> and <b>Elasticsearch</b>.</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <span class="bullet" aria-hidden="true"></span>
+          <div class="entry-title">
+            <b>Web Development Intern — Rainbow IT Services, Bharuch</b>
+            <small>Apr 2023 – Jun 2023</small>
+          </div>
+          <ul>
+            <li>Built dynamic sites with <b>HTML</b>, <b>CSS</b>, <b>PHP</b>, and <b>MySQL</b>.</li>
+            <li>Designed responsive, user‑friendly interfaces and managed DB integrations.</li>
+            <li>Collaborated in a team using best practices and clean workflows.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="section-title">
+        <h2>Projects</h2>
+        <span class="pill">Selected work</span>
+      </div>
+      <div class="grid cards">
+        <article class="card">
+          <h3>TantraSYNC</h3>
+          <p>Cloud platform for AI research: integrated APIs, modules, and datasets; automated data scraping; implemented IAM/RBAC; and managed lab environments. Built a ChatGPT‑like UI for the user side and used cloud functions for scalable compute.</p>
+          <div class="project-tech">
+            <span class="chip">Next.js</span>
+            <span class="chip">MySQL</span>
+            <span class="chip">Python/Django</span>
+            <span class="chip">AWS / Azure</span>
+            <span class="chip">Android (Web)</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>FoodFusion</h3>
+          <p>Advanced food ordering & delivery platform with four roles. Real‑time notifications via <b>RabbitMQ</b>, background tasks with <b>Redis</b>, and admin analytics dashboard. Included a Python‑based AI module to enhance UX; delivered in Agile sprints.</p>
+          <div class="project-tech">
+            <span class="chip">.NET Core MVC/API</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">jQuery</span>
+            <span class="chip">Kendo UI</span>
+            <span class="chip">PostgreSQL</span>
+            <span class="chip">Redis</span>
+            <span class="chip">RabbitMQ</span>
+            <span class="chip">Elasticsearch</span>
+            <span class="chip">Python</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>TaskTrackPro</h3>
+          <p>Role‑based task management system with <b>JWT</b> authentication. Integrated <b>Redis</b> for real‑time notifications and <b>RabbitMQ</b> for queueing to keep the UX snappy under load.</p>
+          <div class="project-tech">
+            <span class="chip">.NET MVC</span>
+            <span class="chip">HTML5</span>
+            <span class="chip">CSS3</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">jQuery</span>
+            <span class="chip">AJAX</span>
+            <span class="chip">JWT</span>
+            <span class="chip">Redis</span>
+            <span class="chip">RabbitMQ</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <div class="section-title">
+        <h2>Education</h2>
+        <span class="pill">Learning never stops</span>
+      </div>
+      <div class="grid cards">
+        <div class="card">
+          <b>B.Tech. — Computer Science & Engineering</b>
+          <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap">
+            <span>P. P. Savani University, Surat</span>
+            <span>2021 – 2025</span>
+          </div>
+          <small class="muted">CGPA: 6.9</small>
+        </div>
+        <div class="card">
+          <b>Higher Secondary (HSC) — Maths & Science</b>
+          <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap">
+            <span>GSEB, Gandhinagar</span>
+            <span>2021</span>
+          </div>
+          <small class="muted">Percentage: 83%</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements & Certificates -->
+    <section id="achievements">
+      <div class="section-title">
+        <h2>Achievements & Certificates</h2>
+        <span class="pill">Things I’m proud of</span>
+      </div>
+      <div class="grid cards">
+        <div class="card">
+          <ul>
+            <li><b>Winner</b> — “Develop Web Using AI Tools”.</li>
+            <li><b>2nd Position</b> — Codethon Hackathon.</li>
+            <li><b>TCS CodeVita 2024</b> — Global Rank <b>3851</b>.</li>
+            <li><b>Hackthisfall</b> (Feb 2023) — Team Lead | StoryBlock, Git, 5ireChain.</li>
+            <li><b>ParulLet’sHack</b> (Jul 2023) — Team Lead | Azure Community, Quine.sh.</li>
+            <li><b>ETH Mumbai</b> (Mar 2024) — Team Lead | Blockchain & Web3.</li>
+            <li><b>PPSU Codethon</b> (Oct 2023) — Team Lead.</li>
+            <li><b>SSIP Hackathon</b> (Oct 2022) — Member | Google Cloud, Flutter, Web3, GenAI, App Dev.</li>
+            <li><b>Microsoft Azure for Students</b> & <b>AWS</b> — Self‑training completed.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-title">
+        <h2>Contact</h2>
+        <span class="pill">Let’s build something cool</span>
+      </div>
+      <div class="grid cards">
+        <div class="card" style="display:grid; gap:12px">
+          <div style="display:flex; gap:10px; flex-wrap:wrap">
+            <a class="btn" href="mailto:sohamb2019@gmail.com">✉️ sohamb2019@gmail.com</a>
+            <a class="btn" href="tel:+919510248058">📞 +91 95102 48058</a>
+            <a class="btn" href="https://www.linkedin.com/in/sohamsinh-borasia" target="_blank" rel="noopener">🔗 LinkedIn</a>
+            <a class="btn" href="https://github.com/sohamsinh31" target="_blank" rel="noopener">🌐 GitHub</a>
+          </div>
+          <p style="margin:0; color:var(--muted)">📍 Ankleshwar, Gujarat, India</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="y"></span> Sohamsinh Borasia — Built with plain HTML & CSS ✨</div>
+  </footer>
+
+  <!-- Optional: set year with zero JS dependencies if disabled; noscript fallback below -->
+  <script>
+    try{ document.getElementById('y').textContent = new Date().getFullYear(); }catch(e){}
+  </script>
+  <noscript>
+    <style>#y::after{ content: '2025'; }</style>
+  </noscript>
+</body>
+</html>
